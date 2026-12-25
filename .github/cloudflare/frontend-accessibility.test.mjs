@@ -207,7 +207,7 @@ test('Sarin aparece cuarto y Dialon séptimo al paginar sin perder los otros pro
     assert.equal(await page.locator('[data-project-key="coctelsops"].project-card').getAttribute('href'),'https://coctelsops.pages.dev/');
     assert.equal(await page.locator('[data-project-key="ledgerharbour"].project-card').getAttribute('href'),'https://ledgerharbour.pages.dev/');
     assert.equal(await page.locator('[data-project-key="thecococlub"].project-card').getAttribute('href'),'https://thecococlub-je.pages.dev/');
-    assert.equal(await page.locator('[data-project-key="hampton-estates"].project-card').getAttribute('href'),'https://hamptonestatesjersey.pages.dev/');
+    assert.equal(await page.locator('[data-project-key="hampton-estates"].project-card').getAttribute('href'),'https://www.hamptonestatesjersey.com/');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     for(const image of await page.locator('.project-card:not(.is-hidden) img').all()){
       await image.scrollIntoViewIfNeeded();await image.evaluate(img=>img.decode());
