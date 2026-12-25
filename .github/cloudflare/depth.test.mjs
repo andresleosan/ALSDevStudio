@@ -6,7 +6,7 @@ import path from 'node:path';
 import {chromium} from '../capturas/node_modules/playwright/index.mjs';
 
 const root=path.resolve(import.meta.dirname,'../..');
-const expectedKeys=['laparada','tecnifullgas','bpt-jersey','sarinbotsaas','multiogar','siliconesolutions','dialon','mundocelular','hachi-greciaspa','pintumaster','coctelsops','ledgerharbour','field-hours','jobsitejedi','mercadointeligente','donacionesvenezuela','thecococlub','vigia','hampton-estates','semancontrol'];
+const expectedKeys=['laparada','tecnifullgas','bpt-jersey','sarinbotsaas','multiogar','siliconesolutions','dialon','petglamour','mundocelular','pintumaster','coctelsops','ledgerharbour','field-hours','jobsitejedi','mercadointeligente','donacionesvenezuela','thecococlub','vigia','hampton-estates','semancontrol'];
 let server,browser,origin;
 before(async()=>{
   server=createServer(async(req,res)=>{

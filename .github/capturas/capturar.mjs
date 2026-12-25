@@ -48,11 +48,14 @@ async function capturar(navegador, proyecto) {
   });
   const page = await ctx.newPage();
   try {
+    let respuesta;
     try {
-      await page.goto(proyecto.url, { waitUntil: 'networkidle', timeout: 45000 });
+      respuesta = await page.goto(proyecto.url, { waitUntil: 'networkidle', timeout: 45000 });
     } catch {
-      await page.goto(proyecto.url, { waitUntil: 'load', timeout: 45000 });
+      respuesta = await page.goto(proyecto.url, { waitUntil: 'load', timeout: 45000 });
     }
+    // Playwright también resuelve goto cuando el servidor muestra una página de error.
+    if (!respuesta?.ok()) throw new Error(`HTTP ${respuesta?.status() ?? 'sin respuesta'} en ${proyecto.url}`);
     await page.evaluate(() => document.fonts?.ready).catch(() => {});
     await page.waitForTimeout(ASENTAR);
     await page.evaluate(async () => {

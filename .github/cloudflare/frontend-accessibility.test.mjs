@@ -190,7 +190,7 @@ test('pageshow restaura la preferencia borrada al salir sin anular movimiento re
 });
 
 test('Sarin aparece cuarto y Dialon séptimo al paginar sin perder los otros proyectos',async t=>{
-  const expected=['laparada','tecnifullgas','bpt-jersey','sarinbotsaas','multiogar','siliconesolutions','dialon','mundocelular','hachi-greciaspa','pintumaster','coctelsops','ledgerharbour','field-hours','jobsitejedi','mercadointeligente','donacionesvenezuela','thecococlub','vigia','hampton-estates','semancontrol'];
+  const expected=['laparada','tecnifullgas','bpt-jersey','sarinbotsaas','multiogar','siliconesolutions','dialon','petglamour','mundocelular','pintumaster','coctelsops','ledgerharbour','field-hours','jobsitejedi','mercadointeligente','donacionesvenezuela','thecococlub','vigia','hampton-estates','semancontrol'];
   for(const width of [320,1440]){
     const {page,context}=await pageFor({viewport:{width,height:900}});t.after(()=>context.close());
     await page.locator('.pagination-number').first().waitFor();
@@ -203,14 +203,19 @@ test('Sarin aparece cuarto y Dialon séptimo al paginar sin perder los otros pro
     }
     await page.locator('#proyectos').screenshot({path:path.join(root,`test-results/sarin-remote/orden-proyectos-pagina1-${width}.png`),animations:'disabled'});
     await page.locator('.pagination-next').click();
-    assert.deepEqual(await page.locator('.project-card:not(.is-hidden)').evaluateAll(cards=>cards.map(card=>card.dataset.projectKey)),['multiogar','siliconesolutions','dialon','mundocelular']);
-    assert.equal(await page.locator('[data-project-key="thecococlub"].project-card').getAttribute('href'),'https://thecococlub.vercel.app');
+    assert.deepEqual(await page.locator('.project-card:not(.is-hidden)').evaluateAll(cards=>cards.map(card=>card.dataset.projectKey)),['multiogar','siliconesolutions','dialon','petglamour']);
+    assert.equal(await page.locator('[data-project-key="coctelsops"].project-card').getAttribute('href'),'https://coctelsops.pages.dev/');
+    assert.equal(await page.locator('[data-project-key="ledgerharbour"].project-card').getAttribute('href'),'https://ledgerharbour.pages.dev/');
+    assert.equal(await page.locator('[data-project-key="thecococlub"].project-card').getAttribute('href'),'https://thecococlub-je.pages.dev/');
     assert.equal(await page.locator('[data-project-key="hampton-estates"].project-card').getAttribute('href'),'https://hamptonestatesjersey.pages.dev/');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     for(const image of await page.locator('.project-card:not(.is-hidden) img').all()){
       await image.scrollIntoViewIfNeeded();await image.evaluate(img=>img.decode());
     }
     await page.locator('#proyectos').screenshot({path:path.join(root,`test-results/sarin-remote/orden-proyectos-pagina2-${width}.png`),animations:'disabled'});
+    assert.equal(await page.locator('.project-card[data-project-key="petglamour"]').getAttribute('href'),'https://petglamour.pages.dev/');
+    await page.locator('.pagination-next').click();
+    assert.equal(await page.locator('.project-card:not(.is-hidden)').first().getAttribute('data-project-key'),'mundocelular');
   }
 });
 

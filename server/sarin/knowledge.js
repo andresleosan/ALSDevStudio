@@ -5,7 +5,7 @@ export const CATALOG = Object.freeze([
   {id:'sarinbotsaas',title:'Sarin Bot SaaS',url:'https://sarinbotsaas.pages.dev/',description:'Producto de citas y agenda: servicios, disponibilidad y reservas por conversación. Es distinto de Sarin, el asistente comercial de ALS Dev Studio, y de un chatbot personalizado para otro negocio.'},
   {id:'semancontrol',title:'SemanControl',url:'https://semancontrol.pages.dev/',description:'Landing y aplicación para ventas fiadas, abonos y recorridos de cobro.'},
   {id:'mundocelular',title:'Mundo Celular',url:'https://mundocelular.vercel.app/',description:'Catálogo, ficha de producto, carrito y continuación por WhatsApp.'},
-  {id:'coctelsops',title:'Coctels OPS',url:'https://coctelsops.vercel.app/',description:'Menú, personalización, carrito y flujo de pedidos.'},
+  {id:'coctelsops',title:'Coctels OPS',url:'https://coctelsops.pages.dev/',description:'Menú, personalización, carrito y flujo de pedidos.'},
   {id:'laparada',title:'La Parada',url:'https://laparada.pages.dev/',description:'Aplicación de punto de venta.'},
   {id:'field-hours',title:'Field Hours',url:'https://field-hours.vercel.app/',description:'Aplicación para registro de jornadas.'},
   {id:'dialon',title:'Dialon',url:'https://dialon.pages.dev/',description:'Prototipo local de conversaciones con dos idiomas; traducción real pendiente.'},
